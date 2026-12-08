@@ -62,6 +62,7 @@ The better-tmux CLI is a release binary installed to `~/.local/bin/better-tmux`.
 - Shell config: edit `env/.zshrc`, then run `exec zsh`.
 - Neovim: edit files under `nvim/lua/`. lazy.nvim picks them up on launch.
 - tmux status bar: edit `better-tmux/index.tsx`, then `prefix + r`.
+- The shell does not start tmux on launch. Run `tmux` yourself when you want it.
 - Global AI rule: add a file to `agents/rules/` and list it in `agents/AGENTS.md`.
 - Global skill: add a folder to `agents/skills/`, or `npx skills add <repo> -g`.
 - Repo-scoped AI rule or skill: add to `.agents/`.
