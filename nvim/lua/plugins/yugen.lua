@@ -36,6 +36,9 @@ return {
 
 		hl("TelescopeResultsNormal", { bg = p.color700, fg = p.color100 })
 		hl("TelescopeResultsBorder", { bg = p.color700, fg = p.color700 })
+		hl("TelescopeSelection", { bg = p.color600 })
+		hl("TelescopeSelectionCaret", { bg = p.color600, fg = p.primary })
+		hl("TelescopeMatching", { fg = p.primary, bold = true })
 
 		hl("TelescopePromptTitle", { bg = p.color600, fg = p.color100 })
 		hl("TelescopePromptNormal", { bg = p.color700, fg = p.color100 })

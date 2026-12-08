@@ -13,7 +13,12 @@ return {
 		},
 	},
 	config = function()
-		require("telescope").setup({
+		local telescope = require("telescope")
+		local sorters = require("telescope.sorters")
+		local previewers = require("telescope.previewers")
+		local actions = require("telescope.actions")
+
+		telescope.setup({
 			defaults = {
 				vimgrep_arguments = {
 					"rg",
@@ -44,24 +49,35 @@ return {
 					height = 0.80,
 					preview_cutoff = 120,
 				},
-				file_sorter = require("telescope.sorters").get_fuzzy_file,
+				-- Fallback when fzf-native is missing: consecutive substring match.
+				file_sorter = sorters.get_substr_matcher,
 				file_ignore_patterns = { "node_modules" },
-				generic_sorter = require("telescope.sorters").get_generic_fuzzy_sorter,
+				generic_sorter = sorters.get_generic_fuzzy_sorter,
 				path_display = { "truncate" },
 				winblend = 0,
 				border = {},
 				borderchars = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
 				color_devicons = true,
-				set_env = { ["COLORTERM"] = "truecolor" }, -- default = nil,
-				file_previewer = require("telescope.previewers").vim_buffer_cat.new,
-				grep_previewer = require("telescope.previewers").vim_buffer_vimgrep.new,
-				qflist_previewer = require("telescope.previewers").vim_buffer_qflist.new,
-				buffer_previewer_maker = require("telescope.previewers").buffer_previewer_maker,
+				set_env = { ["COLORTERM"] = "truecolor" },
+				file_previewer = previewers.vim_buffer_cat.new,
+				grep_previewer = previewers.vim_buffer_vimgrep.new,
+				qflist_previewer = previewers.vim_buffer_qflist.new,
+				buffer_previewer_maker = previewers.buffer_previewer_maker,
 				mappings = {
-					n = { ["q"] = require("telescope.actions").close },
+					n = { ["q"] = actions.close },
 				},
 			},
-			extensions_list = { "themes", "terms", "ui-select" },
+			extensions = {
+				fzf = {
+					fuzzy = false,
+					override_generic_sorter = false,
+					override_file_sorter = true,
+					case_mode = "ignore_case",
+				},
+			},
 		})
+
+		pcall(telescope.load_extension, "fzf")
+		pcall(telescope.load_extension, "ui-select")
 	end,
 }
