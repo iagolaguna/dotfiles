@@ -89,8 +89,8 @@ alias claudin="claude --model haiku"
 # pnpm
 export PNPM_HOME="/Users/iagolaguna/Library/pnpm"
 case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
 
@@ -107,3 +107,6 @@ export PATH="$HOME/.grok/bin:$PATH"
 fpath=(~/.grok/completions/zsh $fpath)
 autoload -Uz compinit && compinit -C
 # <<< grok installer <<<
+
+# opencode
+export PATH=/Users/iagolaguna/.opencode/bin:$PATH
