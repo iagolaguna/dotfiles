@@ -17,8 +17,12 @@ local p = {
 
 return {
 	"bettervim/yugen.nvim",
+	dependencies = {
+		-- Yugen variants with more contrast on types and keywords (yugen-hagane, yugen-suna)
+		{ dir = vim.fn.expand("~/projects/yugen-themes/nvim"), name = "yugen-themes" },
+	},
 	config = function()
-		vim.cmd.colorscheme("yugen")
+		vim.cmd.colorscheme("yugen-hagane")
 		local hl = function(group, styles)
 			vim.api.nvim_set_hl(0, group, styles)
 		end
