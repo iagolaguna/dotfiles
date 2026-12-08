@@ -1,0 +1,36 @@
+# Yugen for Rex (Ghostty theme format), ported from kitty/yugen.conf.
+# Import with: rex do client.theme.import path=<absolute path to this file>
+
+background = #000000
+foreground = #dedede
+
+cursor-color = #a9a9a9
+cursor-text = #000000
+
+selection-background = #303030
+selection-foreground = #fafafa
+
+# black
+palette = 0=#151515
+palette = 8=#808080
+# red
+palette = 1=#f57a7a
+palette = 9=#f9a0a0
+# green
+palette = 2=#8fbc9c
+palette = 10=#a3c4ae
+# yellow
+palette = 3=#fff2af
+palette = 11=#fff2c8
+# blue
+palette = 4=#8c9eb5
+palette = 12=#adbcd0
+# magenta
+palette = 5=#ffbe89
+palette = 13=#ffd4ac
+# cyan
+palette = 6=#5fafaf
+palette = 14=#87c8c8
+# white
+palette = 7=#dedede
+palette = 15=#fafafa

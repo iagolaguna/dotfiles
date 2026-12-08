@@ -51,6 +51,7 @@
 ### rex
   - My [Rex](https://www.superlogical.com/rex/docs) config (`rex/init.lua`)
   - The tmux keymap ported to Rex, same `ctrl+d` prefix
+  - The `yugen` theme as a Ghostty theme file (`rex/themes/Yugen`)
   - Rex has no install script; install it from the [installation page](https://www.superlogical.com/rex/docs/installation)
 
 ### misc
