@@ -126,6 +126,16 @@ fi
 log "Installing tmux plugins"
 ~/.tmux/plugins/tpm/bin/install_plugins
 
+# -- uv + serena -----------------------------
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v uv >/dev/null 2>&1; then
+  log "Installing uv"
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  export PATH="$HOME/.local/bin:$PATH"
+fi
+log "Installing Serena CLI"
+uv tool install -p 3.13 serena-agent
+
 # -- agents (shared across AI tools) ---------
 log "Linking shared agents"
 ln -sfn "$DOTFILES/agents" ~/.agents
@@ -157,6 +167,8 @@ if command -v claude >/dev/null 2>&1; then
   # Works without a key at lower rate limits.
   [ -n "${CONTEXT7_API_KEY:-}" ] && context7_args+=(--header "CONTEXT7_API_KEY: $CONTEXT7_API_KEY")
   claude mcp add "${context7_args[@]}"
+  claude mcp remove --scope user serena >/dev/null 2>&1 || true
+  claude mcp add --scope user serena -- serena start-mcp-server --context claude-code --project-from-cwd --open-web-dashboard False
 fi
 
 # -- codex -----------------------------------
@@ -165,6 +177,23 @@ fi
 log "Linking Codex instructions"
 mkdir -p ~/.codex
 ln -sfn "$DOTFILES/agents/AGENTS.md" ~/.codex/AGENTS.md
+if command -v codex >/dev/null 2>&1; then
+  log "Registering Codex MCP servers"
+  codex mcp remove serena >/dev/null 2>&1 || true
+  codex mcp add serena -- serena start-mcp-server --context=codex --project-from-cwd --open-web-dashboard False
+  # Serena's language server often exceeds Codex's default MCP startup window.
+  python3 -c "
+from pathlib import Path
+p = Path.home() / '.codex' / 'config.toml'
+t = p.read_text()
+if '[mcp_servers.serena]' not in t:
+    raise SystemExit(0)
+block = t.split('[mcp_servers.serena]', 1)[1].split('[', 1)[0]
+if 'startup_timeout_sec' in block:
+    raise SystemExit(0)
+p.write_text(t.replace('[mcp_servers.serena]\n', '[mcp_servers.serena]\nstartup_timeout_sec = 60\n', 1))
+"
+fi
 
 # -- cursor ----------------------------------
 # Skills come from ~/.agents/skills and ~/.claude/skills; MCP is only read here.
