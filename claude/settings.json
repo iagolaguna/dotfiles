@@ -222,7 +222,7 @@
     }
   },
   "skipDangerousModePermissionPrompt": true,
-  "theme": "custom:yugen-hagane",
+  "theme": "custom:yugen-sumi",
   "editorMode": "vim",
   "voiceEnabled": true
 }

@@ -3,7 +3,7 @@ import { Box, BetterTmuxConfig, WindowConfig, Bind } from 'better-tmux'
 const colors = {
   bg0: '#000000',
   fg0: '#fafafa',
-  fg1: '#B3CDE0', // active window, Yugen Hagane type colour
+  fg1: '#FAFAFA', // active window, Yugen Sumi type colour
   fg2: '#3D3D3D',
 }
 
