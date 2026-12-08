@@ -126,6 +126,20 @@ fi
 log "Installing tmux plugins"
 ~/.tmux/plugins/tpm/bin/install_plugins
 
+# -- rex -------------------------------------
+# Rex has no install script for the macOS app (client and server). Install it by
+# hand from https://www.superlogical.com/rex/docs/installation; the app ships
+# the rex CLI. Only the config is managed here.
+log "Linking Rex config"
+mkdir -p ~/.config/rex
+ln -sfn "$DOTFILES/rex/init.lua" ~/.config/rex/init.lua
+if command -v rex >/dev/null 2>&1; then
+  # Rex doesn't watch the file; a running server needs a reload.
+  rex config reload >/dev/null 2>&1 || true
+else
+  log "Rex not found. Install it from https://www.superlogical.com/rex/docs/installation"
+fi
+
 # -- uv + serena -----------------------------
 export PATH="$HOME/.local/bin:$PATH"
 if ! command -v uv >/dev/null 2>&1; then

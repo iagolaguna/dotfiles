@@ -15,6 +15,7 @@ dotfiles/
 ├── kitty/           # Kitty terminal config
 ├── tmux/            # Minimal tmux config
 ├── better-tmux/     # TypeScript/React status bar
+├── rex/             # Rex terminal config (init.lua, tmux-style keymap)
 ├── bin/             # Utility scripts (notification, worktree)
 ├── agents/          # Shared AI rules and skills
 ├── .agents/         # Dotfiles-only Claude config
@@ -38,6 +39,7 @@ dotfiles/
 | `kitty/kitty.conf`, `kitty/yugen.conf` | `~/.config/kitty/` |
 | `tmux/.tmux.conf` | `~/.tmux.conf` |
 | `better-tmux/` | `~/.config/better-tmux` |
+| `rex/init.lua` | `~/.config/rex/init.lua` |
 | `agents/` | `~/.agents` |
 | `agents/AGENTS.md` | `~/.claude/CLAUDE.md`, `~/.config/opencode/AGENTS.md` |
 | `agents/skills` | `~/.claude/skills` (rules are read on demand, not linked) |
@@ -47,6 +49,8 @@ dotfiles/
 | `bin/*` | `~/bin/` |
 
 The better-tmux CLI is a release binary installed to `~/.local/bin/better-tmux`. The npm package in `better-tmux/` is only the library that `index.tsx` imports.
+
+Rex (app, server and `rex` CLI) has no install script, so `install.sh` only links its config. Install it by hand from https://www.superlogical.com/rex/docs/installation.
 
 ## Key facts
 
@@ -63,6 +67,7 @@ The better-tmux CLI is a release binary installed to `~/.local/bin/better-tmux`.
 - Shell config: edit `env/.zshrc`, then run `exec zsh`.
 - Neovim: edit files under `nvim/lua/`. lazy.nvim picks them up on launch.
 - tmux status bar: edit `better-tmux/index.tsx`, then `prefix + r`.
+- Rex keymap: edit `rex/init.lua`, then `rex config reload` (or `ctrl+d r`). `rex config check` validates it, `rex keymap` shows what loaded. It mirrors the tmux keymap (prefix `ctrl+d`); keep the two in sync by hand.
 - The shell does not start tmux on launch. Run `tmux` yourself when you want it.
 - Global AI rule: add a file to `agents/rules/` and list it in `agents/AGENTS.md`.
 - Global skill: add a folder to `agents/skills/`, or `npx skills add <repo> -g`.

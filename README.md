@@ -48,6 +48,11 @@
       - `tmux-sensible` config.
       -  `tmux-resurrect` config
 
+### rex
+  - My [Rex](https://www.superlogical.com/rex/docs) config (`rex/init.lua`)
+  - The tmux keymap ported to Rex, same `ctrl+d` prefix
+  - Rex has no install script; install it from the [installation page](https://www.superlogical.com/rex/docs/installation)
+
 ### misc
   - `.gitconfig`
   - `bin/notification` and `bin/worktree` scripts
